@@ -1,0 +1,15 @@
+# Code::Blocks per-user and generated files
+*.layout
+*.depend
+*.cbTemp
+
+# Build output
+bin/
+obj/
+*.o
+*.d
+*.exe
+*.out
+
+# Editor leftovers
+*~
