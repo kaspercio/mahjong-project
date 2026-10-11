@@ -10,32 +10,37 @@ class Game
     public:
     enum class Suit
     {
-        DRAGONS,
+        DRAGONS = 0,
         WINDS,
         BAMBOOS,
         CIRCLES,
         CHARACTERS
     };
-    enum class Value
+    enum class Honor
     {
-        red_dragon = 10,
-        green_dragon,
-        blue_dragon,
-        north_wind,
-        east_wind,
-        west_wind,
-        south_wind
+        RED_DRAGON = 10,
+        GREEN_DRAGON,
+        WHITE_DRAGON,
+        NORTH_WIND,
+        EAST_WIND,
+        WEST_WIND,
+        SOUTH_WIND
     };
 
     struct Tile
     {
         Suit m_suit;
-        std::variant<int, Value> m_value;
+        std::variant<int, Honor> m_value;
+        int m_id;
+        // to iterate over Suit enum and Honor
+        inline static const std::vector<Suit> all_suits = { Suit::DRAGONS, Suit::WINDS, Suit::BAMBOOS, Suit::CIRCLES, Suit::CHARACTERS };
+        inline static const std::vector<Honor> all_honors = { Honor::RED_DRAGON, Honor::GREEN_DRAGON, Honor::WHITE_DRAGON, Honor::NORTH_WIND, Honor::EAST_WIND, Honor::WEST_WIND, Honor::SOUTH_WIND };
 
         // face value constructor using enum Value
-        Tile(Suit suit, std::variant<int, Value> value)
+        Tile(Suit suit, std::variant<int, Honor> value, int id)
             : m_suit { suit },
-              m_value { value }
+              m_value { value },
+              m_id { id }
         {
         }
     };
@@ -45,13 +50,31 @@ class Game
         switch (suit)
         {
         case Suit::DRAGONS:    os << "Dragons "; break;
-        case Suit::WINDS:      os << "Winds"; break;
+        case Suit::WINDS:      os << "Winds "; break;
         case Suit::BAMBOOS:    os << "Bamboos "; break;
         case Suit::CIRCLES:    os << "Circles "; break;
         case Suit::CHARACTERS: os << "Characters "; break;
         }
         return os;
     }
+
+    // figure out how to implment this
+    /*
+    friend std::ostream& operator<<(std::ostream& os, const std::variant<int, Honor>& honor)
+    {
+        switch (static_cast<Honor>(honor)
+        {
+        case Honor::RED_DRAGON:   os << "Red Dragon "; break;
+        case Honor::GREEN_DRAGON: os << "Green Dragon "; break;
+        case Honor::WHITE_DRAGON: os << "White Dragon "; break;
+        case Honor::NORTH_WIND:   os << "North Wind "; break;
+        case Honor::EAST_WIND:    os << "East Wind "; break;
+        case Honor::WEST_WIND:    os << "West Wind "; break;
+        case Honor::SOUTH_WIND:   os << "South Wind "; break;
+        }
+        return os;
+    }
+    */
     std::vector<Tile> buildDeck( std::vector<Tile> deck );
 
     protected:
