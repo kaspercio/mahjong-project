@@ -47,34 +47,35 @@ class Game
 
     friend std::ostream& operator<<(std::ostream& os, const Suit& suit)
     {
-        switch (suit)
-        {
-        case Suit::DRAGONS:    os << "Dragons "; break;
-        case Suit::WINDS:      os << "Winds "; break;
-        case Suit::BAMBOOS:    os << "Bamboos "; break;
-        case Suit::CIRCLES:    os << "Circles "; break;
-        case Suit::CHARACTERS: os << "Characters "; break;
+        switch (suit) {
+            case Suit::DRAGONS:    os << "Dragons "; break;
+            case Suit::WINDS:      os << "Winds "; break;
+            case Suit::BAMBOOS:    os << "Bamboos "; break;
+            case Suit::CIRCLES:    os << "Circles "; break;
+            case Suit::CHARACTERS: os << "Characters "; break;
         }
         return os;
     }
 
     // figure out how to implment this
-    /*
-    friend std::ostream& operator<<(std::ostream& os, const std::variant<int, Honor>& honor)
-    {
-        switch (static_cast<Honor>(honor)
-        {
-        case Honor::RED_DRAGON:   os << "Red Dragon "; break;
-        case Honor::GREEN_DRAGON: os << "Green Dragon "; break;
-        case Honor::WHITE_DRAGON: os << "White Dragon "; break;
-        case Honor::NORTH_WIND:   os << "North Wind "; break;
-        case Honor::EAST_WIND:    os << "East Wind "; break;
-        case Honor::WEST_WIND:    os << "West Wind "; break;
-        case Honor::SOUTH_WIND:   os << "South Wind "; break;
+    friend std::ostream& operator<<(std::ostream& os, const std::variant<int, Honor>& honor) {
+        if (const Honor* honor_ptr = std::get_if<Honor>(&honor)) {
+            switch (*honor_ptr) {
+                case Honor::RED_DRAGON:   os << "Red Dragon "; break;
+                case Honor::GREEN_DRAGON: os << "Green Dragon "; break;
+                case Honor::WHITE_DRAGON: os << "White Dragon "; break;
+                case Honor::NORTH_WIND:   os << "North Wind "; break;
+                case Honor::EAST_WIND:    os << "East Wind "; break;
+                case Honor::WEST_WIND:    os << "West Wind "; break;
+                case Honor::SOUTH_WIND:   os << "South Wind "; break;
+            }
+        }
+        else if (const int* int_ptr = std::get_if<int>(&honor)) {
+            // Handle the alternative case when the variant holds an int
+            os << *int_ptr;
         }
         return os;
     }
-    */
     std::vector<Tile> buildDeck( std::vector<Tile> deck );
 
     protected:

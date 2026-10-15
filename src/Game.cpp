@@ -11,8 +11,8 @@ std::vector<Game::Tile> Game::buildDeck( std::vector<Game::Tile> deck )
     // anything but a magic number
     Suit starting_suit {Suit::BAMBOOS};
     Suit final_suit {Suit::CHARACTERS};
-    Honor starting_honor {Honor::RED_DRAGON};
-    Honor final_honor (Honor::SOUTH_WIND);
+//    Honor starting_honor {Honor::RED_DRAGON};
+//    Honor final_honor (Honor::SOUTH_WIND);
 
     // suits making
     for (size_t i = static_cast<size_t>(starting_suit); i <= static_cast<size_t>(final_suit); i++){
@@ -23,24 +23,24 @@ std::vector<Game::Tile> Game::buildDeck( std::vector<Game::Tile> deck )
                 Tile new_tile = Tile{current_suit, static_cast<int>(k), static_cast<int>(deck.size() + 1)};
                 deck.push_back(new_tile);
 
-                std::cout << "Tile number: " << deck.back().m_id << "  Tile: " << k << " " << deck.back().m_suit << '\n';
+                std::cout << "Unique tile number: " << deck.back().m_id << "  Tile value: " << k << " " << deck.back().m_suit << '\n';
             }
         }
     }
-    // honor making
-    for (size_t i = static_cast<size_t>(starting_honor); i <= static_cast<size_t>(final_honor); i++) {
+    // honor making --TODO implement a version that does not use magic numbers here and for nested loops in both suits and honors.
+    for (int i = 0; i <= 6; i++) {
         for (int j = 1; j < 5; j++) {
-            Honor current_honor { Tile::all_honors[i] };
+            Honor current_honor = Tile::all_honors[static_cast<size_t>(i)];
             Suit current_suit {Suit::WINDS};
 
-            if (i < static_cast<size_t>(Honor::NORTH_WIND)) {
+            if (i < static_cast<int>(Honor::NORTH_WIND)) {
                 current_suit = Suit::DRAGONS;
             }
 
             Tile new_tile = Tile{current_suit, current_honor, static_cast<int>(deck.size() + 1)};
             deck.push_back(new_tile);
 
-            std::cout << "Tile number: " << deck.back().m_id << " Tile: " << j << " " << deck.back().m_suit << '\n';
+            std::cout << "Unique tile number: " << deck.back().m_id << "  Honor: " << deck.back().m_value << '\n';
         }
     }
     return deck;
