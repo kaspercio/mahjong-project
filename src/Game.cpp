@@ -2,6 +2,8 @@
 #include <iostream>  // for std::cout and std::cin
 #include <variant>
 #include <vector>
+#include <algorithm>
+#include <random>
 
 
 
@@ -40,10 +42,16 @@ std::vector<Game::Tile> Game::buildDeck( std::vector<Game::Tile> deck )
             Tile new_tile = Tile{current_suit, current_honor, static_cast<int>(deck.size() + 1)};
             deck.push_back(new_tile);
 
-            std::cout << "Unique tile number: " << deck.back().m_id << "  Honor: " << deck.back().m_value << '\n';
+            //std::cout << "Unique tile number: " << deck.back().m_id << "  Honor: " << deck.back().m_value << '\n';
         }
     }
     return deck;
 }
+std::vector<Game::Tile> Game::shuffleDeck( std::vector<Game::Tile> deck )
+{
+    std::default_random_engine random_engine = std::default_random_engine {};
+    std::ranges::shuffle(deck, random_engine);
 
+    return deck;
+}
 

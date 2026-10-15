@@ -77,6 +77,7 @@ class Game
         return os;
     }
     std::vector<Tile> buildDeck( std::vector<Tile> deck );
+    std::vector<Tile> shuffleDeck( std::vector<Tile> deck );
 
     protected:
 
