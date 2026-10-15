@@ -29,20 +29,20 @@ std::vector<Game::Tile> Game::buildDeck( std::vector<Game::Tile> deck )
             }
         }
     }
-    // honor making --TODO implement a version that does not use magic numbers here and for nested loops in both suits and honors.
-    for (int i = 0; i <= 6; i++) {
+    // honor making
+    for (Honor honor : Tile::all_honors) {
         for (int j = 1; j < 5; j++) {
-            Honor current_honor = Tile::all_honors[static_cast<size_t>(i)];
+            Honor current_honor = honor;
             Suit current_suit {Suit::WINDS};
 
-            if (i < static_cast<int>(Honor::NORTH_WIND)) {
+            if ( honor == Honor::RED_DRAGON || honor == Honor::GREEN_DRAGON || honor == Honor::WHITE_DRAGON ) {
                 current_suit = Suit::DRAGONS;
             }
 
             Tile new_tile = Tile{current_suit, current_honor, static_cast<int>(deck.size() + 1)};
             deck.push_back(new_tile);
 
-            //std::cout << "Unique tile number: " << deck.back().m_id << "  Honor: " << deck.back().m_value << '\n';
+            std::cout << "Unique tile number: " << deck.back().m_id << "  Honor: " << deck.back().m_value << '\n';
         }
     }
     return deck;
