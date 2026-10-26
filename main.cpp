@@ -1,9 +1,8 @@
-#include <iostream>
 #include "Game.h"
+#include <iostream>
 #include <vector>
 
-int main()
-{
+int main() {
     Game game_instance;
 
     std::vector<Game::Tile> deck_1;
