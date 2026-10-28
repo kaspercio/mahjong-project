@@ -24,7 +24,7 @@ int main() {
     if (deck_1.empty()) {
         return 1;
     }
-    player_1.add(player_1_ptr, (*player_1_ptr).pick_up(deck_1));
+    player_1.add((*player_1_ptr).pick_up(deck_1));
 
     return 0;
 }

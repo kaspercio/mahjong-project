@@ -52,11 +52,9 @@ class Game {
             deck.erase(deck.begin());
             return picked_tile;
         }
-
-        static std::vector<Game::Tile> add(Player *const player_object,
-                                           Tile target_tile) {
-            (*player_object).players_hand.push_back(target_tile);
-            return (*player_object).players_hand;
+        std::vector<Game::Tile> add(Tile target_tile) {
+            players_hand.push_back(target_tile);
+            return players_hand;
         }
 
       private:
