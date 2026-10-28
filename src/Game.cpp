@@ -43,14 +43,17 @@ std::vector<Game::Tile> Game::shuffleDeck(std::vector<Game::Tile> deck) {
 
     return deck;
 }
-std::vector<Game::Tile> Game::dealDeck(std::vector<Game::Tile> deck, std::vector<Game::Player>& players_list) {
-    int tiles_needed {13};
+std::vector<Game::Tile>
+Game::dealDeck(std::vector<Game::Tile> deck,
+               std::vector<Game::Player> &players_list) {
+    int tiles_needed{13};
     if (!(players_list.size() == 4)) {
         std::cout << "Must pass a list of 4 players.";
         return deck;
     }
-    for (Player& player_object : players_list){
-        player_object.players_hand = std::vector<Game::Tile>(deck.begin(), deck.begin() + tiles_needed);
+    for (Player &player_object : players_list) {
+        player_object.players_hand =
+            std::vector<Game::Tile>(deck.begin(), deck.begin() + tiles_needed);
         deck.erase(deck.begin(), deck.begin() + tiles_needed);
     }
     return deck;

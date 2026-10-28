@@ -44,16 +44,19 @@ class Game {
         std::vector<Game::Tile> players_hand;
         int players_money;
 
-        std::partial_ordering operator<=>(const Player &) const = default;
-
-        Player(std::vector<Game::Tile> hand, int money)
+        Player(std::vector<Game::Tile> hand = {}, int money = 1000)
             : players_hand{hand}, players_money{money} {};
 
-        static void pick_up(std::vector<Tile> deck) {
-            if (!deck.empty()) {
-                Tile picked_tile{*(deck.begin())};
-                deck.erase(deck.begin());
-            }
+        static Game::Tile pick_up(std::vector<Tile> &deck) {
+            Tile picked_tile{*(deck.begin())};
+            deck.erase(deck.begin());
+            return picked_tile;
+        }
+
+        static std::vector<Game::Tile> add(Player *const player_object,
+                                           Tile target_tile) {
+            (*player_object).players_hand.push_back(target_tile);
+            return (*player_object).players_hand;
         }
 
       private:
@@ -73,11 +76,6 @@ class Game {
                     return player_object.players_hand;
                 }
             }
-        }
-        static std::vector<Game::Tile> add(Player player_object,
-                                           Tile target_tile) {
-            player_object.players_hand.push_back(target_tile);
-            return player_object.players_hand;
         }
     };
 
@@ -136,7 +134,8 @@ class Game {
     }
     std::vector<Tile> buildDeck(std::vector<Tile> deck);
     std::vector<Tile> shuffleDeck(std::vector<Tile> deck);
-    std::vector<Tile> dealDeck(std::vector<Tile> deck, std::vector<Game::Player>& players_list);
+    std::vector<Tile> dealDeck(std::vector<Tile> deck,
+                               std::vector<Game::Player> &players_list);
     // TODO- Implement method that outputs deck/hand to console.
 
   protected:
