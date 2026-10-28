@@ -16,10 +16,6 @@ std::vector<Game::Tile> Game::buildDeck(std::vector<Game::Tile> deck) {
                 Tile new_tile = Tile{suit, static_cast<int>(tile_value),
                                      static_cast<int>(deck.size() + 1)};
                 deck.push_back(new_tile);
-
-                std::cout << "Unique tile number: " << deck.back().m_id
-                          << "  Tile value: " << tile_value << " "
-                          << deck.back().m_suit << '\n';
             }
         }
     }
@@ -37,9 +33,6 @@ std::vector<Game::Tile> Game::buildDeck(std::vector<Game::Tile> deck) {
             Tile new_tile = Tile{current_suit, current_honor,
                                  static_cast<int>(deck.size() + 1)};
             deck.push_back(new_tile);
-
-            std::cout << "Unique tile number: " << deck.back().m_id
-                      << "  Honor: " << deck.back().m_value << '\n';
         }
     }
     return deck;
@@ -50,6 +43,15 @@ std::vector<Game::Tile> Game::shuffleDeck(std::vector<Game::Tile> deck) {
 
     return deck;
 }
-std::vector<Game::Tile> Game::deal(std::vector<Game::Tile> deck) {
-    // TODO- implement this, and the players to deal to first probablly.
+std::vector<Game::Tile> Game::dealDeck(std::vector<Game::Tile> deck, std::vector<Game::Player>& players_list) {
+    int tiles_needed {13};
+    if (!(players_list.size() == 4)) {
+        std::cout << "Must pass a list of 4 players.";
+        return deck;
+    }
+    for (Player& player_object : players_list){
+        player_object.players_hand = std::vector<Game::Tile>(deck.begin(), deck.begin() + tiles_needed);
+        deck.erase(deck.begin(), deck.begin() + tiles_needed);
+    }
+    return deck;
 }

@@ -1,5 +1,6 @@
 #ifndef GAME_H
 #pragma once
+#include <compare>
 #include <iostream>
 #include <variant>
 #include <vector>
@@ -31,9 +32,53 @@ class Game {
             Honor::NORTH_WIND, Honor::EAST_WIND,    Honor::WEST_WIND,
             Honor::SOUTH_WIND};
 
+        std::partial_ordering operator<=>(const Tile &) const = default;
+
         // face value constructor using enum Value
         Tile(Suit suit, std::variant<int, Honor> value, int id)
-            : m_suit{suit}, m_value{value}, m_id{id} {}
+            : m_suit{suit}, m_value{value}, m_id{id} {};
+    };
+
+    struct Player {
+      public:
+        std::vector<Game::Tile> players_hand;
+        int players_money;
+
+        std::partial_ordering operator<=>(const Player &) const = default;
+
+        Player(std::vector<Game::Tile> hand, int money)
+            : players_hand{hand}, players_money{money} {};
+
+        static void pick_up(std::vector<Tile> deck) {
+            if (!deck.empty()) {
+                Tile picked_tile{*(deck.begin())};
+                deck.erase(deck.begin());
+            }
+        }
+
+      private:
+        static Tile call_pung(Tile target_tile) { return target_tile; }
+        static Tile call_seung(Tile target_tile);
+        static std::vector<Game::Tile> discard(Player player_object,
+                                               Tile target_tile) {
+            for (Tile tile : player_object.players_hand) {
+                if (target_tile == tile) {
+                    std::erase(player_object.players_hand, tile);
+                    std::cout << "Target tile: " << target_tile.m_value
+                              << " discarded." << '\n';
+                    return player_object.players_hand;
+                } else {
+                    std::cout << "Target tile: " << target_tile.m_value
+                              << " not found." << '\n';
+                    return player_object.players_hand;
+                }
+            }
+        }
+        static std::vector<Game::Tile> add(Player player_object,
+                                           Tile target_tile) {
+            player_object.players_hand.push_back(target_tile);
+            return player_object.players_hand;
+        }
     };
 
     friend std::ostream &operator<<(std::ostream &os, const Suit &suit) {
@@ -91,6 +136,8 @@ class Game {
     }
     std::vector<Tile> buildDeck(std::vector<Tile> deck);
     std::vector<Tile> shuffleDeck(std::vector<Tile> deck);
+    std::vector<Tile> dealDeck(std::vector<Tile> deck, std::vector<Game::Player>& players_list);
+    // TODO- Implement method that outputs deck/hand to console.
 
   protected:
   private:
