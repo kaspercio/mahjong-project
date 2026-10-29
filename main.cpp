@@ -24,7 +24,9 @@ int main() {
     if (deck_1.empty()) {
         return 1;
     }
-    player_1.add((*player_1_ptr).pick_up(deck_1));
+
+    Game::Tile picked_up_tile { (*player_1_ptr).pick_up(deck_1) };
+    player_1.add(picked_up_tile);
 
     return 0;
 }
