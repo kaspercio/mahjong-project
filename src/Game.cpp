@@ -7,35 +7,44 @@
 #include <vector>
 
 // builds deck of 3 suits, 108 tiles.
-std::vector<Game::Tile> Game::buildDeck(std::vector<Game::Tile> deck) {
+void Game::buildDeck() {
+    games_deck.clear();
+    constexpr size_t total_possible_tiles{ 144 };
+    games_deck.reserve(total_possible_tiles);
+
     // suits making
-    for (Suit suit : Tile::all_suits | std::views::drop(2)) {
+    for (Suit suit : Game::Tile::getAllSuits()) {
+        if (suit == Suit::DRAGONS || suit == Suit::WINDS) {
+            continue;
+        }
         for (size_t copy_number = 0; copy_number < 4; copy_number++) {
             for (size_t tile_value = 1; tile_value < 10; tile_value++) {
 
-                Tile new_tile = Tile{suit, static_cast<int>(tile_value),
-                                     static_cast<int>(deck.size() + 1)};
-                deck.push_back(new_tile);
+                Tile new_tile = Tile{ suit, static_cast<int>(tile_value),
+                                      static_cast<int>(games_deck.size() + 1) };
+                games_deck.push_back(new_tile);
             }
         }
     }
     // honor making
-    for (Honor honor : Tile::all_honors) {
+    for (Honor honor : Game::Tile::getAllHonors()) {
         for (int copy_number = 0; copy_number < 4; copy_number++) {
             Honor current_honor = honor;
-            Suit current_suit{Suit::WINDS};
+            Suit current_suit{ Suit::WINDS };
 
             if (honor == Honor::RED_DRAGON || honor == Honor::GREEN_DRAGON ||
                 honor == Honor::WHITE_DRAGON) {
                 current_suit = Suit::DRAGONS;
             }
 
-            Tile new_tile = Tile{current_suit, current_honor,
-                                 static_cast<int>(deck.size() + 1)};
-            deck.push_back(new_tile);
+            Tile new_tile = Tile{ current_suit, current_honor,
+                                  static_cast<int>(games_deck.size() + 1) };
+            games_deck.push_back(new_tile);
         }
     }
-    return deck;
+    if (games_deck.size() >= 136) {
+        std::cout << "deck built successfully." << '\n';
+    }
 }
 std::vector<Game::Tile> Game::shuffleDeck(std::vector<Game::Tile> deck) {
     std::default_random_engine random_engine = std::default_random_engine{};
@@ -46,7 +55,7 @@ std::vector<Game::Tile> Game::shuffleDeck(std::vector<Game::Tile> deck) {
 std::vector<Game::Tile>
 Game::dealDeck(std::vector<Game::Tile> deck,
                std::vector<Game::Player> &players_list) {
-    int tiles_needed{13};
+    int tiles_needed{ 13 };
     if (!(players_list.size() == 4)) {
         std::cout << "Must pass a list of 4 players.";
         return deck;
@@ -58,3 +67,21 @@ Game::dealDeck(std::vector<Game::Tile> deck,
     }
     return deck;
 }
+
+const std::vector<Game::Suit> &Game::Tile::getAllSuits() {
+    static const std::vector<Suit> all_suits = { Suit::DRAGONS, Suit::WINDS,
+                                                 Suit::BAMBOOS, Suit::CIRCLES,
+                                                 Suit::CHARACTERS };
+    return all_suits;
+}
+
+const std::vector<Game::Honor> &Game::Tile::getAllHonors() {
+    static const std::vector<Honor> all_honors = {
+        Honor::RED_DRAGON, Honor::GREEN_DRAGON, Honor::WHITE_DRAGON,
+        Honor::NORTH_WIND, Honor::EAST_WIND,    Honor::WEST_WIND,
+        Honor::SOUTH_WIND
+    };
+    return all_honors;
+}
+
+Game::Game() : games_deck{} { buildDeck(); }

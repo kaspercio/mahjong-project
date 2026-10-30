@@ -1,10 +1,10 @@
 #ifndef GAME_H
+
 #pragma once
 #include <compare>
 #include <iostream>
 #include <variant>
 #include <vector>
-#define GAME_H
 
 class Game {
   public:
@@ -23,21 +23,21 @@ class Game {
         Suit m_suit;
         std::variant<int, Honor> m_value;
         int m_id;
+
+        Tile() = default;
+
         // to iterate over Suit enum and Honor
-        inline static const std::vector<Suit> all_suits = {
-            Suit::DRAGONS, Suit::WINDS, Suit::BAMBOOS, Suit::CIRCLES,
-            Suit::CHARACTERS};
-        inline static const std::vector<Honor> all_honors = {
-            Honor::RED_DRAGON, Honor::GREEN_DRAGON, Honor::WHITE_DRAGON,
-            Honor::NORTH_WIND, Honor::EAST_WIND,    Honor::WEST_WIND,
-            Honor::SOUTH_WIND};
+        static const std::vector<Suit> &getAllSuits();
+        static const std::vector<Honor> &getAllHonors();
 
         std::partial_ordering operator<=>(const Tile &) const = default;
 
         // face value constructor using enum Value
         Tile(Suit suit, std::variant<int, Honor> value, int id)
-            : m_suit{suit}, m_value{value}, m_id{id} {};
+            : m_suit{ suit }, m_value{ value }, m_id{ id } {};
     };
+
+    Game();
 
     struct Player {
       public:
@@ -45,10 +45,10 @@ class Game {
         int players_money;
 
         Player(std::vector<Game::Tile> hand = {}, int money = 1000)
-            : players_hand{hand}, players_money{money} {};
+            : players_hand{ hand }, players_money{ money } {};
 
         static Game::Tile pick_up(std::vector<Tile> &deck) {
-            Tile picked_tile{*(deck.begin())};
+            Tile picked_tile{ *(deck.begin()) };
             deck.erase(deck.begin());
             return picked_tile;
         }
@@ -130,7 +130,7 @@ class Game {
         }
         return os;
     }
-    std::vector<Tile> buildDeck(std::vector<Tile> deck);
+    void buildDeck();
     std::vector<Tile> shuffleDeck(std::vector<Tile> deck);
     std::vector<Tile> dealDeck(std::vector<Tile> deck,
                                std::vector<Game::Player> &players_list);
@@ -138,6 +138,7 @@ class Game {
 
   protected:
   private:
+    std::vector<Game::Tile> games_deck;
 };
 
 #endif // GAME_H
