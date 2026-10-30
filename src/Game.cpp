@@ -63,6 +63,34 @@ void Game::dealDeck(std::vector<Game::Player> &players_list) {
     }
 }
 
+std::vector<Game::Tile> Game::Player::add(Tile target_tile) {
+    players_hand.push_back(target_tile);
+    return players_hand;
+}
+
+std::vector<Game::Tile> Game::Player::discard(Player player_object, Tile target_tile) {
+    for (Tile tile : player_object.players_hand) {
+        if (target_tile == tile) {
+            std::erase(player_object.players_hand, tile);
+            std::cout << "Target tile: " << target_tile.m_value
+                        << " discarded." << '\n';
+            return player_object.players_hand;
+        } else {
+            std::cout << "Target tile: " << target_tile.m_value
+                        << " not found." << '\n';
+            return player_object.players_hand;
+        }
+    }
+    std::cout << "No change made.";
+    return player_object.players_hand;
+}
+
+Game::Tile Game::Player::pick_up(std::vector<Tile> &deck) {
+    Tile picked_tile{ *(deck.begin()) };
+    deck.erase(deck.begin());
+    return picked_tile;
+}
+
 const std::vector<Game::Suit> &Game::Tile::getAllSuits() {
     static const std::vector<Suit> all_suits = { Suit::DRAGONS, Suit::WINDS,
                                                  Suit::BAMBOOS, Suit::CIRCLES,

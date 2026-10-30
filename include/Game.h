@@ -47,34 +47,13 @@ class Game {
         Player(std::vector<Game::Tile> hand = {}, int money = 1000)
             : players_hand{ hand }, players_money{ money } {};
 
-        static Game::Tile pick_up(std::vector<Tile> &deck) {
-            Tile picked_tile{ *(deck.begin()) };
-            deck.erase(deck.begin());
-            return picked_tile;
-        }
-        std::vector<Game::Tile> add(Tile target_tile) {
-            players_hand.push_back(target_tile);
-            return players_hand;
-        }
+        std::vector<Game::Tile> add(Tile target_tile);
+        static std::vector<Game::Tile> discard(Player player_object, Tile target_tile);
+        static Game::Tile pick_up(std::vector<Tile> &deck);
 
       private:
-        static Tile call_pung(Tile target_tile) { return target_tile; }
+        static Tile call_pung(Tile target_tile);
         static Tile call_seung(Tile target_tile);
-        static std::vector<Game::Tile> discard(Player player_object,
-                                               Tile target_tile) {
-            for (Tile tile : player_object.players_hand) {
-                if (target_tile == tile) {
-                    std::erase(player_object.players_hand, tile);
-                    std::cout << "Target tile: " << target_tile.m_value
-                              << " discarded." << '\n';
-                    return player_object.players_hand;
-                } else {
-                    std::cout << "Target tile: " << target_tile.m_value
-                              << " not found." << '\n';
-                    return player_object.players_hand;
-                }
-            }
-        }
     };
 
     friend std::ostream &operator<<(std::ostream &os, const Suit &suit) {
