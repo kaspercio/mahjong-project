@@ -6,7 +6,7 @@
 #include <variant>
 #include <vector>
 
-// builds deck of 3 suits, 108 tiles.
+// ---------- Game methods ----------
 void Game::buildDeck() {
     games_deck.clear();
     constexpr size_t total_possible_tiles{ 144 };
@@ -63,6 +63,25 @@ void Game::dealDeck(std::vector<Game::Player> &players_list) {
     }
 }
 
+
+const std::vector<Game::Suit> &Game::Tile::getAllSuits() {
+    static const std::vector<Suit> all_suits = { Suit::DRAGONS, Suit::WINDS,
+                                                 Suit::BAMBOOS, Suit::CIRCLES,
+                                                 Suit::CHARACTERS };
+    return all_suits;
+}
+
+const std::vector<Game::Honor> &Game::Tile::getAllHonors() {
+    static const std::vector<Honor> all_honors = {
+        Honor::RED_DRAGON, Honor::GREEN_DRAGON, Honor::WHITE_DRAGON,
+        Honor::NORTH_WIND, Honor::EAST_WIND,    Honor::WEST_WIND,
+        Honor::SOUTH_WIND
+    };
+    return all_honors;
+}
+
+// ---------- Game::Player methods ----------
+
 std::vector<Game::Tile> Game::Player::add(Tile target_tile) {
     players_hand.push_back(target_tile);
     return players_hand;
@@ -89,22 +108,6 @@ Game::Tile Game::Player::pick_up(std::vector<Tile> &deck) {
     Tile picked_tile{ *(deck.begin()) };
     deck.erase(deck.begin());
     return picked_tile;
-}
-
-const std::vector<Game::Suit> &Game::Tile::getAllSuits() {
-    static const std::vector<Suit> all_suits = { Suit::DRAGONS, Suit::WINDS,
-                                                 Suit::BAMBOOS, Suit::CIRCLES,
-                                                 Suit::CHARACTERS };
-    return all_suits;
-}
-
-const std::vector<Game::Honor> &Game::Tile::getAllHonors() {
-    static const std::vector<Honor> all_honors = {
-        Honor::RED_DRAGON, Honor::GREEN_DRAGON, Honor::WHITE_DRAGON,
-        Honor::NORTH_WIND, Honor::EAST_WIND,    Honor::WEST_WIND,
-        Honor::SOUTH_WIND
-    };
-    return all_honors;
 }
 
 Game::Game() : games_deck{} { buildDeck(); }
