@@ -46,26 +46,21 @@ void Game::buildDeck() {
         std::cout << "deck built successfully." << '\n';
     }
 }
-std::vector<Game::Tile> Game::shuffleDeck(std::vector<Game::Tile> deck) {
+void Game::shuffleDeck() {
     std::default_random_engine random_engine = std::default_random_engine{};
-    std::ranges::shuffle(deck, random_engine);
-
-    return deck;
+    std::ranges::shuffle(games_deck, random_engine);
 }
-std::vector<Game::Tile>
-Game::dealDeck(std::vector<Game::Tile> deck,
-               std::vector<Game::Player> &players_list) {
+void Game::dealDeck(std::vector<Game::Player> &players_list) {
     int tiles_needed{ 13 };
     if (!(players_list.size() == 4)) {
         std::cout << "Must pass a list of 4 players.";
-        return deck;
+        return;
     }
     for (Player &player_object : players_list) {
-        player_object.players_hand =
-            std::vector<Game::Tile>(deck.begin(), deck.begin() + tiles_needed);
-        deck.erase(deck.begin(), deck.begin() + tiles_needed);
+        player_object.players_hand = std::vector<Game::Tile>(
+            games_deck.begin(), games_deck.begin() + tiles_needed);
+        games_deck.erase(games_deck.begin(), games_deck.begin() + tiles_needed);
     }
-    return deck;
 }
 
 const std::vector<Game::Suit> &Game::Tile::getAllSuits() {

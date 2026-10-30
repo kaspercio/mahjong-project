@@ -131,9 +131,8 @@ class Game {
         return os;
     }
     void buildDeck();
-    std::vector<Tile> shuffleDeck(std::vector<Tile> deck);
-    std::vector<Tile> dealDeck(std::vector<Tile> deck,
-                               std::vector<Game::Player> &players_list);
+    void shuffleDeck();
+    void dealDeck(std::vector<Game::Player> &players_list);
     // TODO- Implement method that outputs deck/hand to console.
 
   protected:

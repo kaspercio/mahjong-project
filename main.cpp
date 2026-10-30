@@ -14,5 +14,14 @@ int main() {
         player_list_1.emplace_back();
     }
 
+    game_instance.shuffleDeck();
+    game_instance.dealDeck(player_list_1);
+
+    Game::Player& player_1_ref { player_list_1[0]};
+
+    for (Game::Tile tile : player_1_ref.players_hand) {
+        std::cout << "Unqiue id: " << tile.m_id << '\n';
+    }
+
     return 0;
 }
