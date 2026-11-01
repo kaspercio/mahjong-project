@@ -19,9 +19,8 @@ int main() {
 
     Game::Player& player_1_ref { player_list_1[0]};
 
-    for (Game::Tile tile : player_1_ref.players_hand) {
-        std::cout << "Unqiue id: " << tile.m_id << '\n';
-    }
+    player_1_ref.addToHand(game_instance.drawFromDeck());
+    player_1_ref.addToHand(game_instance.drawFromDeck());
 
     return 0;
 }

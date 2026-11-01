@@ -47,9 +47,8 @@ class Game {
         Player(std::vector<Game::Tile> hand = {}, int money = 1000)
             : players_hand{ hand }, players_money{ money } {};
 
-        std::vector<Game::Tile> add(Tile target_tile);
-        static std::vector<Game::Tile> discard(Player player_object, Tile target_tile);
-        static Game::Tile pick_up(std::vector<Tile> &deck);
+        std::vector<Game::Tile> addToHand(Tile target_tile);
+        static std::vector<Game::Tile> discardFromHand(Player player_object, Tile target_tile);
 
       private:
         static Tile call_pung(Tile target_tile);
@@ -110,9 +109,9 @@ class Game {
         return os;
     }
     void buildDeck();
+    void dealDeck(std::vector<Game::Player> &players_list);
     Game::Tile drawFromDeck();
     void shuffleDeck();
-    void dealDeck(std::vector<Game::Player> &players_list);
     // TODO- Implement method that outputs deck/hand to console.
 
   protected:

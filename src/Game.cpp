@@ -89,12 +89,12 @@ const std::vector<Game::Honor> &Game::Tile::getAllHonors() {
 
 // ---------- Game::Player methods ----------
 
-std::vector<Game::Tile> Game::Player::add(Tile target_tile) {
+std::vector<Game::Tile> Game::Player::addToHand(Tile target_tile) {
     players_hand.push_back(target_tile);
     return players_hand;
 }
 
-std::vector<Game::Tile> Game::Player::discard(Player player_object, Tile target_tile) {
+std::vector<Game::Tile> Game::Player::discardFromHand(Player player_object, Tile target_tile) {
     for (Tile tile : player_object.players_hand) {
         if (target_tile == tile) {
             std::erase(player_object.players_hand, tile);
