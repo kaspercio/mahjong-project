@@ -46,6 +46,13 @@ void Game::buildDeck() {
         std::cout << "deck built successfully." << '\n';
     }
 }
+
+Game::Tile Game::drawFromDeck() {
+    Tile picked_tile{ *(games_deck.begin()) };
+    games_deck.erase(games_deck.begin());
+    return picked_tile;
+}
+
 void Game::shuffleDeck() {
     std::default_random_engine random_engine = std::default_random_engine{};
     std::ranges::shuffle(games_deck, random_engine);
@@ -102,12 +109,6 @@ std::vector<Game::Tile> Game::Player::discard(Player player_object, Tile target_
     }
     std::cout << "No change made.";
     return player_object.players_hand;
-}
-
-Game::Tile Game::Player::pick_up(std::vector<Tile> &deck) {
-    Tile picked_tile{ *(deck.begin()) };
-    deck.erase(deck.begin());
-    return picked_tile;
 }
 
 Game::Game() : games_deck{} { buildDeck(); }
