@@ -22,5 +22,7 @@ int main() {
     player_1_ref.addToHand(game_instance.drawFromDeck());
     player_1_ref.addToHand(game_instance.drawFromDeck());
 
+    game_instance.printDeck();
+
     return 0;
 }

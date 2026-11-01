@@ -47,16 +47,6 @@ void Game::buildDeck() {
     }
 }
 
-Game::Tile Game::drawFromDeck() {
-    Tile picked_tile{ *(games_deck.begin()) };
-    games_deck.erase(games_deck.begin());
-    return picked_tile;
-}
-
-void Game::shuffleDeck() {
-    std::default_random_engine random_engine = std::default_random_engine{};
-    std::ranges::shuffle(games_deck, random_engine);
-}
 void Game::dealDeck(std::vector<Game::Player> &players_list) {
     int tiles_needed{ 13 };
     if (!(players_list.size() == 4)) {
@@ -68,6 +58,30 @@ void Game::dealDeck(std::vector<Game::Player> &players_list) {
             games_deck.begin(), games_deck.begin() + tiles_needed);
         games_deck.erase(games_deck.begin(), games_deck.begin() + tiles_needed);
     }
+}
+
+Game::Tile Game::drawFromDeck() {
+    Tile picked_tile{ *(games_deck.begin()) };
+    games_deck.erase(games_deck.begin());
+    return picked_tile;
+}
+
+void Game::printDeck(){
+    int new_line_count {0};
+    std::cout << "Deck size: " << games_deck.size() << '\n';
+    for (Game::Tile tile : games_deck) {
+        std::cout << "Unique Tile Id: " << tile.m_id << " Suit: " << tile.m_suit << "Value: " << tile.m_value << '\n';
+        new_line_count++;
+
+        if (new_line_count % 8 == 0) {
+            std::cout << '\n';
+        }
+    }
+};
+
+void Game::shuffleDeck() {
+    std::default_random_engine random_engine = std::default_random_engine{};
+    std::ranges::shuffle(games_deck, random_engine);
 }
 
 
