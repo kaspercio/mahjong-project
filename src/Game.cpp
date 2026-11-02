@@ -48,7 +48,7 @@ void Game::buildDeck() {
 }
 
 void Game::dealDeck(std::vector<Game::Player> &players_list) {
-    int tiles_needed{ 13 };
+    constexpr int tiles_needed{ 13 };
     if (!(players_list.size() == 4)) {
         std::cout << "Must pass a list of 4 players.";
         return;
@@ -68,12 +68,13 @@ Game::Tile Game::drawFromDeck() {
 
 void Game::printDeck(){
     int new_line_count {0};
+    constexpr int print_block_size {8};
     std::cout << "Deck size: " << games_deck.size() << '\n';
     for (Game::Tile tile : games_deck) {
         std::cout << "Unique Tile Id: " << tile.m_id << " Suit: " << tile.m_suit << "Value: " << tile.m_value << '\n';
         new_line_count++;
 
-        if (new_line_count % 8 == 0) {
+        if (new_line_count % print_block_size == 0) {
             std::cout << '\n';
         }
     }
