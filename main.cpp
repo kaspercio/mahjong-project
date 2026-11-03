@@ -19,10 +19,18 @@ int main() {
 
     Game::Player& player_1_ref { player_list_1[0]};
 
-    player_1_ref.addToHand(game_instance.drawFromDeck());
+    player_1_ref.printHand();
+
     player_1_ref.addToHand(game_instance.drawFromDeck());
 
-    game_instance.printDeck();
+    player_1_ref.printHand();
+
+    player_1_ref.discardFromHand(player_1_ref.players_hand[0]);
+
+    player_1_ref.printHand();
+
+    //Add and discard hand methods done
+    // discard from hand signature has been changed no longer const and no player ref param. print hand
 
     return 0;
 }

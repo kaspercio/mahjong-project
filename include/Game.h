@@ -48,7 +48,8 @@ class Game {
             : players_hand{ hand }, players_money{ money } {};
 
         std::vector<Game::Tile> addToHand(Tile target_tile);
-        static std::vector<Game::Tile> discardFromHand(Player player_object, Tile target_tile);
+        std::vector<Game::Tile> discardFromHand(Tile target_tile);
+        void printHand();
 
       private:
         static Tile call_pung(Tile target_tile);

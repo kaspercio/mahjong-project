@@ -109,21 +109,29 @@ std::vector<Game::Tile> Game::Player::addToHand(Tile target_tile) {
     return players_hand;
 }
 
-std::vector<Game::Tile> Game::Player::discardFromHand(Player player_object, Tile target_tile) {
-    for (Tile tile : player_object.players_hand) {
+std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {
+    for (Tile& tile : players_hand) {
         if (target_tile == tile) {
-            std::erase(player_object.players_hand, tile);
-            std::cout << "Target tile: " << target_tile.m_value
+
+            std::erase(players_hand, tile);
+            std::cout << "Target tile: " << tile.m_id
                         << " discarded." << '\n';
-            return player_object.players_hand;
+            return players_hand;
         } else {
-            std::cout << "Target tile: " << target_tile.m_value
+            std::cout << "Target tile: " << tile.m_id
                         << " not found." << '\n';
-            return player_object.players_hand;
+            return players_hand;
         }
     }
     std::cout << "No change made.";
-    return player_object.players_hand;
+    return players_hand;
+}
+
+void Game::Player::printHand() {
+    std::cout << "----- Player's hand -----" << '\n' << "hand size: " << players_hand.size() << '\n';
+    for (Tile& tile : players_hand) {
+        std::cout << "tile id: " << tile.m_id << " Suit: " << tile.m_suit << " Value: " << tile.m_value << '\n';
+    }
 }
 
 Game::Game() : games_deck{} { buildDeck(); }
