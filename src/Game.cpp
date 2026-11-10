@@ -5,12 +5,14 @@
 #include <ranges>
 #include <variant>
 #include <vector>
+#include <functional>
 
 // ---------- Game methods ----------
+
 void Game::buildDeck() {
-    games_deck.clear();
+    game_deck.clear();
     constexpr size_t total_possible_tiles{ 144 };
-    games_deck.reserve(total_possible_tiles);
+    game_deck.reserve(total_possible_tiles);
 
     // suits making
     for (Suit suit : Game::Tile::getAllSuits()) {
@@ -21,8 +23,8 @@ void Game::buildDeck() {
             for (size_t tile_value = 1; tile_value < 10; tile_value++) {
 
                 Tile new_tile = Tile{ suit, static_cast<int>(tile_value),
-                                      static_cast<int>(games_deck.size() + 1) };
-                games_deck.push_back(new_tile);
+                                      static_cast<int>(game_deck.size() + 1) };
+                game_deck.push_back(new_tile);
             }
         }
     }
@@ -38,13 +40,33 @@ void Game::buildDeck() {
             }
 
             Tile new_tile = Tile{ current_suit, current_honor,
-                                  static_cast<int>(games_deck.size() + 1) };
-            games_deck.push_back(new_tile);
+                                  static_cast<int>(game_deck.size() + 1) };
+            game_deck.push_back(new_tile);
         }
     }
-    if (games_deck.size() >= 136) {
+    if (game_deck.size() >= 136) {
         std::cout << "deck built successfully." << '\n';
     }
+}
+
+std::optional<Game::Tile> Game::call_pung() {
+    if (discard_deck.size() > 0) {
+        return std::nullopt;
+    }
+
+    Tile punged_tile{ *(discard_deck.end()) };
+    discard_deck.erase(discard_deck.end());
+    return punged_tile;
+}
+
+std::optional<Game::Tile> Game::call_seung() {
+    if (discard_deck.size() > 0 && isOpponentLeftOfPlayer() ) {
+        return std::nullopt;
+    }
+
+    Tile seunged_tile{ *(discard_deck.end()) };
+    discard_deck.erase(discard_deck.end());
+    return seunged_tile;
 }
 
 void Game::dealDeck(std::vector<Game::Player> &players_list) {
@@ -55,22 +77,35 @@ void Game::dealDeck(std::vector<Game::Player> &players_list) {
     }
     for (Player &player_object : players_list) {
         player_object.players_hand = std::vector<Game::Tile>(
-            games_deck.begin(), games_deck.begin() + tiles_needed);
-        games_deck.erase(games_deck.begin(), games_deck.begin() + tiles_needed);
+            game_deck.begin(), game_deck.begin() + tiles_needed);
+        game_deck.erase(game_deck.begin(), game_deck.begin() + tiles_needed);
     }
 }
 
 Game::Tile Game::drawFromDeck() {
-    Tile picked_tile{ *(games_deck.begin()) };
-    games_deck.erase(games_deck.begin());
+    Tile picked_tile{ *(game_deck.begin()) };
+    game_deck.erase(game_deck.begin());
     return picked_tile;
 }
+
+void Game::endTurn(){
+}
+
+constexpr std::vector<Game::Tile>& Game::getDeck(Game::DeckType deck_type, Game& game_instance_ref) {
+    switch (deck_type) {
+        case Game::DeckType::GAME_DECK: return game_instance_ref.Game::game_deck;
+        case Game::DeckType::DISCARD_DECK: return game_instance_ref.Game::discard_deck;
+    }
+    return game_instance_ref.Game::game_deck;
+}
+
+bool Game::isOpponentLeftOfPlayer(){ return true; }
 
 void Game::printDeck(){
     int new_line_count {0};
     constexpr int print_block_size {8};
-    std::cout << "Deck size: " << games_deck.size() << '\n';
-    for (Game::Tile tile : games_deck) {
+    std::cout << "Deck size: " << game_deck.size() << '\n';
+    for (Game::Tile tile : game_deck) {
         std::cout << "Unique Tile Id: " << tile.m_id << " Suit: " << tile.m_suit << "Value: " << tile.m_value << '\n';
         new_line_count++;
 
@@ -82,9 +117,10 @@ void Game::printDeck(){
 
 void Game::shuffleDeck() {
     std::default_random_engine random_engine = std::default_random_engine{};
-    std::ranges::shuffle(games_deck, random_engine);
+    std::ranges::shuffle(game_deck, random_engine);
 }
 
+// -----Game::Tile methods -----
 
 const std::vector<Game::Suit> &Game::Tile::getAllSuits() {
     static const std::vector<Suit> all_suits = { Suit::DRAGONS, Suit::WINDS,
@@ -134,4 +170,5 @@ void Game::Player::printHand() {
     }
 }
 
-Game::Game() : games_deck{} { buildDeck(); }
+Game::Game() : game_instance_ref{*this}, player_list_1{}, current_player{}, previous_player{}, discard_deck{}, game_deck{} { buildDeck(); }
+Game::~Game() { };

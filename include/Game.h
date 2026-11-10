@@ -5,9 +5,12 @@
 #include <iostream>
 #include <variant>
 #include <vector>
+#include <optional>
+#include <functional>
 
 class Game {
   public:
+    enum class DeckType { GAME_DECK, DISCARD_DECK };
     enum class Suit { DRAGONS = 0, WINDS, BAMBOOS, CIRCLES, CHARACTERS };
     enum class Honor {
         RED_DRAGON = 10,
@@ -26,7 +29,7 @@ class Game {
 
         Tile() = default;
 
-        // to iterate over Suit enum and Honor
+        // ----- Tile Getters -----
         static const std::vector<Suit> &getAllSuits();
         static const std::vector<Honor> &getAllHonors();
 
@@ -37,7 +40,7 @@ class Game {
             : m_suit{ suit }, m_value{ value }, m_id{ id } {};
     };
 
-    Game();
+    const Game& game_instance_ref {*this};
 
     struct Player {
       public:
@@ -45,16 +48,23 @@ class Game {
         int players_money;
 
         Player(std::vector<Game::Tile> hand = {}, int money = 1000)
-            : players_hand{ hand }, players_money{ money } {};
+            : players_hand{ hand }, players_money{ money } {} ;
 
         std::vector<Game::Tile> addToHand(Tile target_tile);
         std::vector<Game::Tile> discardFromHand(Tile target_tile);
         void printHand();
 
       private:
-        static Tile call_pung(Tile target_tile);
-        static Tile call_seung(Tile target_tile);
     };
+
+    std::vector<Player> player_list_1;
+    std::vector<Player>::iterator current_player;
+    std::vector<Player>::iterator previous_player;
+
+    Game();
+    ~Game();
+    Game(const Game& game_ref);
+    Game& operator=(const Game& game_ref);
 
     friend std::ostream &operator<<(std::ostream &os, const Suit &suit) {
         switch (suit) {
@@ -109,16 +119,23 @@ class Game {
         }
         return os;
     }
+
     void buildDeck();
+    std::optional<Game::Tile> call_pung();
+    std::optional<Game::Tile> call_seung();
     void dealDeck(std::vector<Game::Player> &players_list);
-    Game::Tile drawFromDeck();
+    Tile drawFromDeck();
     void printDeck();
     void shuffleDeck();
-    // TODO- Implement method that outputs deck/hand to console.
+
+    static constexpr std::vector<Game::Tile>& getDeck(Game::DeckType deck_type, Game& game_instance_ref);
 
   protected:
   private:
-    std::vector<Game::Tile> games_deck;
+    std::vector<Game::Tile> discard_deck;
+    void endTurn();
+    std::vector<Game::Tile> game_deck;
+    bool isOpponentLeftOfPlayer();
 };
 
 #endif // GAME_H
