@@ -20,7 +20,6 @@ int main() {
     Game::Player& player_1_ref { player_list_ref[0]};
 
     player_1_ref.addToHand(game_instance.drawFromDeck());
-    //work through compilation errors
 
     return 0;
 }

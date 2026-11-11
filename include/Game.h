@@ -40,7 +40,7 @@ class Game {
             : m_suit{ suit }, m_value{ value }, m_id{ id } {};
     };
 
-    const Game& game_instance_ref {*this};
+    Game& game_instance_ref {*this};
 
     struct Player {
       public:
@@ -48,7 +48,7 @@ class Game {
         int players_money;
 
         Player(std::vector<Game::Tile> hand = {}, int money = 1000)
-            : players_hand{ hand }, players_money{ money } {} ;
+            : players_hand{ hand }, players_money{ money } {};
 
         std::vector<Game::Tile> addToHand(Tile target_tile);
         std::vector<Game::Tile> discardFromHand(Tile target_tile);
@@ -128,7 +128,7 @@ class Game {
     void printDeck();
     void shuffleDeck();
 
-    static constexpr std::vector<Game::Tile>& getDeck(Game::DeckType deck_type, Game& game_instance_ref);
+    static std::vector<Game::Tile>& getDeck(Game::DeckType deck_type, Game& game_instance_ref);
 
   protected:
   private:
@@ -137,5 +137,4 @@ class Game {
     std::vector<Game::Tile> game_deck;
     bool isOpponentLeftOfPlayer();
 };
-
 #endif // GAME_H

@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "doctest.h"
 #include <algorithm>
 #include <iostream> // for std::cout and std::cin
 #include <random>
@@ -91,7 +92,7 @@ Game::Tile Game::drawFromDeck() {
 void Game::endTurn(){
 }
 
-constexpr std::vector<Game::Tile>& Game::getDeck(Game::DeckType deck_type, Game& game_instance_ref) {
+std::vector<Game::Tile>& Game::getDeck(Game::DeckType deck_type, Game& game_instance_ref) {
     switch (deck_type) {
         case Game::DeckType::GAME_DECK: return game_instance_ref.Game::game_deck;
         case Game::DeckType::DISCARD_DECK: return game_instance_ref.Game::discard_deck;
