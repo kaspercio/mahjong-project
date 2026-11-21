@@ -1,5 +1,4 @@
 #include "Game.h"
-#include "doctest.h"
 #include <algorithm>
 #include <iostream> // for std::cout and std::cin
 #include <random>
