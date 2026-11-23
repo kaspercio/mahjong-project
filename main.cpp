@@ -16,6 +16,7 @@ int main() {
 
     game_instance.shuffleDeck();
     game_instance.dealDeck(player_list_ref);
+    game_instance.printDeck();
 
     Game::Player& player_1_ref { player_list_ref[0]};
 
