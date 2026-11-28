@@ -21,6 +21,7 @@ class Game {
         WEST_WIND,
         SOUTH_WIND
     };
+    static constexpr size_t mahjongPlayers {4};
 
     struct Tile {
         Suit m_suit;
@@ -126,6 +127,7 @@ class Game {
     void dealDeck(std::vector<Game::Player> &players_list);
     Tile drawFromDeck();
     void printDeck();
+    void setupRound();
     void shuffleDeck();
 
     static std::vector<Game::Tile>& getDeck(Game::DeckType deck_type, Game& game_instance_ref);

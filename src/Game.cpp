@@ -115,6 +115,19 @@ void Game::printDeck(){
     }
 };
 
+void Game::setupRound() {
+    std::vector<Game::Player>& player_list_ref {game_instance_ref.player_list_1};
+
+    player_list_ref.reserve(Game::mahjongPlayers);
+
+    for (size_t playerCounter = 0; playerCounter < Game::mahjongPlayers; playerCounter++) {
+        player_list_ref.emplace_back();
+    }
+
+    game_instance_ref.shuffleDeck();
+    game_instance_ref.dealDeck(player_list_ref);
+}
+
 void Game::shuffleDeck() {
     std::default_random_engine random_engine = std::default_random_engine{};
     std::ranges::shuffle(game_deck, random_engine);
