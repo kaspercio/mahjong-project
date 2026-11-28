@@ -2,8 +2,7 @@
 #include "doctest.h"
 
 TEST_SUITE("Deck") {
-    // If it does have each required tile, then by definition there will be 136 tiles which isn't necessarily true the other way around.
-    TEST_CASE("Build Deck: TODO refactor this to check that each tile that should exist, does.") {
+    TEST_CASE("Build Deck") {
         Game game_instance;
 
         CHECK(Game::getDeck(Game::DeckType::GAME_DECK,
