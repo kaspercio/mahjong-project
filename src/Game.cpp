@@ -50,22 +50,23 @@ void Game::buildDeck() {
 }
 
 std::optional<Game::Tile> Game::call_pung() {
-    if (discard_deck.size() > 0) {
+    if (discard_deck.size() < 1) {
         return std::nullopt;
     }
 
-    Tile punged_tile{ *(discard_deck.end()) };
-    discard_deck.erase(discard_deck.end());
+    Tile punged_tile{ discard_deck.back() };
+    discard_deck.erase(discard_deck.end() - 1);
+    std::cout << discard_deck.size();
     return punged_tile;
 }
 
 std::optional<Game::Tile> Game::call_seung() {
-    if (discard_deck.size() > 0 && isOpponentLeftOfPlayer() ) {
+    if (discard_deck.size() < 1 && isOpponentLeftOfPlayer() ) {
         return std::nullopt;
     }
 
-    Tile seunged_tile{ *(discard_deck.end()) };
-    discard_deck.erase(discard_deck.end());
+    Tile seunged_tile{ discard_deck.back() };
+    discard_deck.erase(discard_deck.end() - 1);
     return seunged_tile;
 }
 

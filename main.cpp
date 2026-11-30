@@ -9,8 +9,8 @@ int main() {
 
     Game::Player& player_1_ref {game_instance.player_list_1[0]};
 
-    Game::Tile target_tile {(game_instance.drawFromDeck())};
-    player_1_ref.addToHand(target_tile);
+    Game::Tile tile_drawn_from_deck {(game_instance.drawFromDeck())};
+    player_1_ref.addToHand(tile_drawn_from_deck);
 
     return 0;
 }
