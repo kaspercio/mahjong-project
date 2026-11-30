@@ -35,6 +35,10 @@ TEST_SUITE("Player actions") {
                                       tile_id };
 
         player_1_ref.addToHand(test_tile);
+
+        Game::Tile last_tile_in_players_hand {player_1_ref.players_hand.back()};
+
+        CHECK(last_tile_in_players_hand == test_tile);
     }
 
     TEST_CASE("Call pung") {
