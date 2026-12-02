@@ -61,7 +61,8 @@ std::optional<Game::Tile> Game::call_pung() {
 }
 
 std::optional<Game::Tile> Game::call_seung() {
-    if (discard_deck.size() < 1 && isOpponentLeftOfPlayer() ) {
+    if (discard_deck.size() < 1 && !isOpponentLeftOfPlayer() ) {
+        std::cout << "Cannot seung yet. " << '\n';
         return std::nullopt;
     }
 
@@ -100,7 +101,12 @@ std::vector<Game::Tile>& Game::getDeck(Game::DeckType deck_type, Game& game_inst
     return game_instance_ref.Game::game_deck;
 }
 
-bool Game::isOpponentLeftOfPlayer(){ return true; }
+bool Game::isOpponentLeftOfPlayer(){
+    if (Game::current_player - 1 == Game::previous_player) {
+        return true;
+    }
+    return false;
+}
 
 void Game::printDeck(){
     int new_line_count {0};
@@ -161,19 +167,17 @@ std::vector<Game::Tile> Game::Player::addToHand(Tile target_tile) {
 
 std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {
     for (Tile& tile : players_hand) {
+        std::cout << tile.m_id << " was traversed." << '\n';
         if (target_tile == tile) {
 
             std::erase(players_hand, tile);
             std::cout << "Target tile: " << tile.m_id
                         << " discarded." << '\n';
             return players_hand;
-        } else {
-            std::cout << "Target tile: " << tile.m_id
-                        << " not found." << '\n';
-            return players_hand;
         }
     }
-    std::cout << "No change made.";
+    std::cout << "Target tile: " << target_tile.m_id
+        << " not found." << '\n';
     return players_hand;
 }
 

@@ -62,7 +62,5 @@ TEST_SUITE("Player actions") {
 
         //identify the tile that'll get punged and assert that call_pung() returns that tile.
         CHECK(punged_test_tile == recently_discarded_tile);
-
-
     }
 }
