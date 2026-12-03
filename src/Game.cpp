@@ -91,6 +91,14 @@ Game::Tile Game::drawFromDeck() {
 }
 
 void Game::endTurn(){
+    previous_player = current_player;
+    if (current_player > player_list_1.end() - 2) {
+        current_player = player_list_1.begin();
+    }
+    else {
+        current_player++;
+    }
+
 }
 
 std::vector<Game::Tile>& Game::getDeck(Game::DeckType deck_type, Game& game_instance_ref) {
@@ -126,10 +134,6 @@ void Game::setupRound() {
     std::vector<Game::Player>& player_list_ref {game_instance_ref.player_list_1};
 
     player_list_ref.reserve(Game::mahjongPlayers);
-
-    for (size_t playerCounter = 0; playerCounter < Game::mahjongPlayers; playerCounter++) {
-        player_list_ref.emplace_back();
-    }
 
     game_instance_ref.shuffleDeck();
     game_instance_ref.dealDeck(player_list_ref);
@@ -178,6 +182,7 @@ std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {
     }
     std::cout << "Target tile: " << target_tile.m_id
         << " not found." << '\n';
+    game->endTurn();
     return players_hand;
 }
 
@@ -187,6 +192,5 @@ void Game::Player::printHand() {
         std::cout << "tile id: " << tile.m_id << " Suit: " << tile.m_suit << " Value: " << tile.m_value << '\n';
     }
 }
-
-Game::Game() : game_instance_ref{*this}, player_list_1{}, current_player{}, previous_player{}, discard_deck{}, game_deck{} { buildDeck(); }
+Game::Game() : game_instance_ref{*this}, player_list_1{Player(this), Player(this), Player(this), Player(this)}, current_player{player_list_1.begin()}, previous_player{}, discard_deck{}, game_deck{} { buildDeck(); }
 Game::~Game() { };

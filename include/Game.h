@@ -45,11 +45,15 @@ class Game {
 
     struct Player {
       public:
+        Game* game;
         std::vector<Game::Tile> players_hand;
         int players_money;
 
-        Player(std::vector<Game::Tile> hand = {}, int money = 1000)
-            : players_hand{ hand }, players_money{ money } {};
+        Player(Game* game_ptr, std::vector<Game::Tile> hand = {}, int money = 1000)
+            : game{game_ptr}, players_hand{ hand }, players_money{ money } {};
+        ~Player() = default;
+        Player(const Player& player_ref) = default;
+        Player& operator=(const Player& player_ref) = default;
 
         std::vector<Game::Tile> addToHand(Tile target_tile);
         std::vector<Game::Tile> discardFromHand(Tile target_tile);
