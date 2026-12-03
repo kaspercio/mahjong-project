@@ -187,7 +187,9 @@ std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {
 }
 
 void Game::Player::printHand() {
-    std::cout << "----- Player's hand -----" << '\n' << "hand size: " << players_hand.size() << '\n';
+    std::ptrdiff_t current_player_number {(game->current_player - game->player_list_1.begin()) + 1};
+
+    std::cout << "----- Player: " << current_player_number << " hand -----" << '\n' << "hand size: " << players_hand.size() << '\n';
     for (Tile& tile : players_hand) {
         std::cout << "tile id: " << tile.m_id << " Suit: " << tile.m_suit << " Value: " << tile.m_value << '\n';
     }
