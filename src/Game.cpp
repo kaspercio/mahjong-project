@@ -61,12 +61,12 @@ std::optional<Game::Tile> Game::call_pung() {
 }
 
 std::optional<Game::Tile> Game::call_seung() {
+    // This never actually check if its the callers turn.
     if (discard_deck.size() < 1 && !isOpponentLeftOfPlayer() ) {
         std::cout << "Cannot seung yet. " << '\n';
         return std::nullopt;
     }
 
-    std::cout << "can seung! " << discard_deck.size() << '\n';
     Tile seunged_tile{ discard_deck.back() };
     discard_deck.erase(discard_deck.end() - 1);
     return seunged_tile;
@@ -189,6 +189,18 @@ const std::vector<Game::Honor> &Game::Tile::getAllHonors() {
 std::vector<Game::Tile> Game::Player::addToHand(Tile target_tile) {
     players_hand.push_back(target_tile);
     return players_hand;
+}
+
+std::vector<Game::Tile> Game::Player::addToHand(std::optional<Game::Tile> target_tile) {
+    if (target_tile) {
+        players_hand.push_back(*target_tile);
+        std::cout << (*target_tile).m_id << " was seunged." << '\n';
+        return players_hand;
+    }
+    else {
+        std::cout << "You cannot seung yet." << '\n';
+        return players_hand;
+    }
 }
 
 std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {

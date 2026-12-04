@@ -56,6 +56,7 @@ class Game {
         Player& operator=(const Player& player_ref) = default;
 
         std::vector<Game::Tile> addToHand(Tile target_tile);
+        std::vector<Game::Tile> addToHand(std::optional<Game::Tile> target_tile);
         std::vector<Game::Tile> discardFromHand(Tile target_tile);
         void printHand();
 
