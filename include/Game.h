@@ -130,7 +130,7 @@ class Game {
     std::optional<Game::Tile> call_seung();
     void dealDeck(std::vector<Game::Player> &players_list);
     Tile drawFromDeck();
-    void printDeck();
+    void printDeck(Game::DeckType deck_type);
     void setupRound();
     void shuffleDeck();
 

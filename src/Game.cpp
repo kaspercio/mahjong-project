@@ -66,6 +66,7 @@ std::optional<Game::Tile> Game::call_seung() {
         return std::nullopt;
     }
 
+    std::cout << "can seung! " << discard_deck.size() << '\n';
     Tile seunged_tile{ discard_deck.back() };
     discard_deck.erase(discard_deck.end() - 1);
     return seunged_tile;
@@ -91,11 +92,12 @@ Game::Tile Game::drawFromDeck() {
 }
 
 void Game::endTurn(){
-    previous_player = current_player;
     if (current_player > player_list_1.end() - 2) {
+        previous_player = player_list_1.end() - 1;
         current_player = player_list_1.begin();
     }
     else {
+        previous_player = current_player;
         current_player++;
     }
 
@@ -110,24 +112,44 @@ std::vector<Game::Tile>& Game::getDeck(Game::DeckType deck_type, Game& game_inst
 }
 
 bool Game::isOpponentLeftOfPlayer(){
-    if (Game::current_player - 1 == Game::previous_player) {
+    std::ptrdiff_t current_player_number {(current_player - player_list_1.begin()) + 1};
+    std::ptrdiff_t previous_player_number {(previous_player - player_list_1.begin())};
+    std::ptrdiff_t player_number_difference { current_player_number - previous_player_number};
+
+    std::cout << current_player_number << " " << previous_player_number << '\n';
+    if (player_number_difference == 1 || current_player_number == 1) {
         return true;
     }
     return false;
 }
 
-void Game::printDeck(){
+void Game::printDeck(Game::DeckType deck_type){
     int new_line_count {0};
     constexpr int print_block_size {8};
-    std::cout << "Deck size: " << game_deck.size() << '\n';
-    for (Game::Tile tile : game_deck) {
-        std::cout << "Unique Tile Id: " << tile.m_id << " Suit: " << tile.m_suit << "Value: " << tile.m_value << '\n';
-        new_line_count++;
 
-        if (new_line_count % print_block_size == 0) {
-            std::cout << '\n';
+    if (deck_type == Game::DeckType::GAME_DECK) {
+        std::cout << "Deck size: " << game_deck.size() << '\n';
+        for (Game::Tile tile : game_deck) {
+            std::cout << "Unique Tile Id: " << tile.m_id << " Suit: " << tile.m_suit << "Value: " << tile.m_value << '\n';
+            new_line_count++;
+
+            if (new_line_count % print_block_size == 0) {
+                std::cout << '\n';
+            }
         }
     }
+    else {
+        std::cout << "Discard deck size: " << discard_deck.size() << '\n';
+        for (Game::Tile tile : discard_deck) {
+            std::cout << "Unique Tile Id: " << tile.m_id << " Suit: " << tile.m_suit << "Value: " << tile.m_value << '\n';
+            new_line_count++;
+
+            if (new_line_count % print_block_size == 0) {
+                std::cout << '\n';
+            }
+        }
+    }
+    std::cout << " ----- " << '\n';
 };
 
 void Game::setupRound() {
@@ -174,6 +196,8 @@ std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {
         std::cout << tile.m_id << " was traversed." << '\n';
         if (target_tile == tile) {
 
+            game->discard_deck.push_back(tile);
+
             std::erase(players_hand, tile);
             std::cout << "Target tile: " << tile.m_id
                         << " discarded." << '\n';
@@ -194,5 +218,5 @@ void Game::Player::printHand() {
         std::cout << "tile id: " << tile.m_id << " Suit: " << tile.m_suit << " Value: " << tile.m_value << '\n';
     }
 }
-Game::Game() : game_instance_ref{*this}, player_list_1{Player(this), Player(this), Player(this), Player(this)}, current_player{player_list_1.begin()}, previous_player{}, discard_deck{}, game_deck{} { buildDeck(); }
+Game::Game() : game_instance_ref{*this}, player_list_1{Player(this), Player(this), Player(this), Player(this)}, current_player{player_list_1.begin()}, previous_player{player_list_1.end()}, discard_deck{}, game_deck{} { buildDeck(); }
 Game::~Game() { };
