@@ -50,25 +50,26 @@ void Game::buildDeck() {
 }
 
 std::optional<Game::Tile> Game::call_pung() {
-    if (discard_deck.size() < 1) {
+    if (discard_deck.size() < 1 || !can_jump_in) {
         return std::nullopt;
     }
 
     Tile punged_tile{ discard_deck.back() };
     discard_deck.erase(discard_deck.end() - 1);
-    std::cout << discard_deck.size();
+    can_jump_in = false;
     return punged_tile;
 }
 
 std::optional<Game::Tile> Game::call_seung() {
     // This never actually check if its the callers turn.
-    if (discard_deck.size() < 1 && !isOpponentLeftOfPlayer() ) {
+    if ((discard_deck.size() < 1 && !isOpponentLeftOfPlayer()) || !can_jump_in) {
         std::cout << "Cannot seung yet. " << '\n';
         return std::nullopt;
     }
 
     Tile seunged_tile{ discard_deck.back() };
     discard_deck.erase(discard_deck.end() - 1);
+    can_jump_in = false;
     return seunged_tile;
 }
 
@@ -198,10 +199,11 @@ std::vector<Game::Tile> Game::Player::addToHand(std::optional<Game::Tile> target
         return players_hand;
     }
     else {
-        std::cout << "You cannot seung yet." << '\n';
+        std::cout << "Nothing added since you cannot seung yet." << '\n';
         return players_hand;
     }
 }
+
 
 std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {
     for (Tile& tile : players_hand) {
@@ -213,12 +215,13 @@ std::vector<Game::Tile> Game::Player::discardFromHand(Tile target_tile) {
             std::erase(players_hand, tile);
             std::cout << "Target tile: " << tile.m_id
                         << " discarded." << '\n';
+            game->can_jump_in = true;
+            game->endTurn();
             return players_hand;
         }
     }
     std::cout << "Target tile: " << target_tile.m_id
         << " not found." << '\n';
-    game->endTurn();
     return players_hand;
 }
 
@@ -230,5 +233,5 @@ void Game::Player::printHand() {
         std::cout << "tile id: " << tile.m_id << " Suit: " << tile.m_suit << " Value: " << tile.m_value << '\n';
     }
 }
-Game::Game() : game_instance_ref{*this}, player_list_1{Player(this), Player(this), Player(this), Player(this)}, current_player{player_list_1.begin()}, previous_player{player_list_1.end()}, discard_deck{}, game_deck{} { buildDeck(); }
+Game::Game() : game_instance_ref{*this}, player_list_1{Player(this), Player(this), Player(this), Player(this)}, can_jump_in{false}, current_player{player_list_1.begin()}, previous_player{player_list_1.end()}, discard_deck{}, game_deck{} { buildDeck(); }
 Game::~Game() { };

@@ -64,6 +64,7 @@ class Game {
     };
 
     std::vector<Player> player_list_1;
+    bool can_jump_in;
     std::vector<Player>::iterator current_player;
     std::vector<Player>::iterator previous_player;
 

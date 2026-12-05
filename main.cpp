@@ -18,6 +18,11 @@ int main() {
     player_2_ref.addToHand(tile_drawn_from_deck_2);
     player_2_ref.discardFromHand(player_2_ref.players_hand.back());
 
+    Game::Tile tile_drawn_from_deck_3 {(game_instance.drawFromDeck())};
+    player_2_ref.addToHand(tile_drawn_from_deck_3);
+    player_2_ref.discardFromHand(player_2_ref.players_hand.back());
+
+    player_1_ref.addToHand(game_instance.call_seung());
     player_1_ref.addToHand(game_instance.call_seung());
 
     return 0;
